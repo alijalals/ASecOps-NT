@@ -1,0 +1,13 @@
+flowchart TD
+    A[Authorized IPv4 list: ip.txt] --> B[Validate and deduplicate]
+    B --> C[Nmap host discovery]
+    C --> D[Responsive hosts: ip-up]
+    D --> E[Nmap: top 1000 TCP / service detection]
+    E --> F[Parse XML: services and web candidates]
+    F --> G[httpx: HTTP/S check]
+    G --> H[Nuclei: conditional web assessment]
+    H --> I[Greenbone: optional GMP task]
+    D -. Responsive IP input .-> I
+    I --> J[Consolidated report and evidence]
+    F -. Service inventory .-> J
+    J -. Planned integration .-> K[DefectDojo]

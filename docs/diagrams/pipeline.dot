@@ -1,0 +1,18 @@
+digraph asecops {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.22", nodesep="0.28", ranksep="0.30", fontname="DejaVu Sans", splines=ortho, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, color="#92A8BA", fillcolor="#F4F7FA", fontcolor="#183447", margin="0.24,0.14", width=4.3];
+  edge [color="#52758A", arrowsize=0.7, penwidth=1.5, fontname="DejaVu Sans", fontsize=10];
+  input [label="AUTHORIZED INPUT\nip.txt", fillcolor="#E4F0F4", color="#577F95"];
+  validate [label="01  Validate and deduplicate IPv4"];
+  discovery [label="02  Nmap host discovery\nip-up-*.txt"];
+  nmap [label="03  Nmap + NSE\nTop 1,000 TCP ports | service detection"];
+  parse [label="04  Parse Nmap XML\nService inventory + web candidates"];
+  httpx [label="05  httpx\nHTTP(S) checks / candidate fallback"];
+  nuclei [label="06  Nuclei\nConditional web assessment"];
+  greenbone [label="07  Greenbone / OpenVAS\nOptional GMP task + XML results"];
+  report [label="08  REPORT AGGREGATION\nTimestamped evidence + Markdown", fillcolor="#DDEFE7", color="#4F8272"];
+  dojo [label="DefectDojo\nPlanned findings management", style="rounded,dashed,filled", fillcolor="#F8F9FA", color="#AAB7C1"];
+  input -> validate -> discovery -> nmap -> parse -> httpx -> nuclei -> greenbone -> report;
+  discovery -> greenbone [style=dashed, color="#7794A5", constraint=false];
+  report -> dojo [style=dashed, color="#98A6B3"];
+}
