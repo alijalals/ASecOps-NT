@@ -1,0 +1,8 @@
+# Copy this file to gvm.ini in the same folder as asecops_scan.sh,
+# change the password, then: chown root:1001 gvm.ini && chmod 640 gvm.ini
+[gmp]
+username=admin
+password=REPLACE_WITH_YOUR_GREENBONE_PASSWORD
+
+[unixsocket]
+socketpath=/run/gvmd/gvmd.sock

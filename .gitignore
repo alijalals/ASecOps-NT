@@ -1,0 +1,44 @@
+# Private assessment scope and settings
+ip.txt
+ip-test.txt
+ip-up-*.txt
+input-validated.txt
+gvm.ini
+gvm.conf
+.env
+.env.*
+!.env.example
+
+# Assessment results and temporary GMP artifacts
+results/
+gvm-work/
+gvm-ids.txt
+scan.log
+*.log
+*.jsonl
+nmap-*.xml
+nmap-*.txt
+openvas-*.xml
+openvas-*.txt
+discovery-*.xml
+discovery-*.txt
+nuclei-*.txt
+report-*.md
+services-*.tsv
+web-candidates-*.txt
+web-urls-*.txt
+
+# Local copies, credentials and tooling
+*.bak
+*.bak.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.ssh/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
